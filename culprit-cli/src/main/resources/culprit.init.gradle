@@ -12,11 +12,40 @@ beforeSettings { settings ->
     }
 }
 
+def timing = System.getenv("CULPRIT_TIMING_VARIANT")
+
 allprojects { project ->
     ["com.android.application", "com.android.library"].each { plugin ->
         project.plugins.withId(plugin) {
             ["testImplementation", "androidTestImplementation"].each { configuration ->
                 project.dependencies.add(configuration, "io.github.mideyy7.culprit:culprit-runtime:$version")
+            }
+            if (timing) {
+                // Frame times need a build that is not debuggable, but that this computer can still sign.
+                def manifest = project.layout.buildDirectory.file("culprit/AndroidManifest.xml").get().asFile
+                manifest.parentFile.mkdirs()
+                // The empty activity that Compose tests start. Apps usually add it to debug builds only.
+                manifest.text = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <activity android:name="androidx.activity.ComponentActivity" android:exported="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+  </application>
+</manifest>
+'''
+                project.extensions.getByName("androidComponents").finalizeDsl { android ->
+                    android.buildTypes.create(timing) { type ->
+                        type.initWith(android.buildTypes.getByName("release"))
+                        type.minifyEnabled = false
+                        type.matchingFallbacks.add("release")
+                        if (plugin == "com.android.application") {
+                            type.shrinkResources = false
+                            type.debuggable = false
+                            type.signingConfig = android.signingConfigs.getByName("debug")
+                            android.sourceSets.getByName(timing).manifest.srcFile(manifest)
+                        }
+                    }
+                    android.testBuildType = timing
+                }
             }
         }
     }
