@@ -25,7 +25,7 @@ class ScenarioFile(
 
         fun find(project: File, sourceSet: String): List<ScenarioFile> =
             project.walkTopDown()
-                .onEnter { it == project || it.name !in SKIPPED && !File(it, ".git").exists() }
+                .onEnter { it == project || it.name !in SKIPPED && !isSeparate(it) }
                 .filter { it.extension == "kt" }
                 .map { it to it.relativeTo(project).invariantSeparatorsPath }
                 .filter { (_, path) -> "src/$sourceSet/" in path }
@@ -33,6 +33,10 @@ class ScenarioFile(
                 .filter { RULE.containsMatchIn(it.text) && ".scenario(" in it.text && it.classes.isNotEmpty() }
                 .sortedBy { it.path }
                 .toList()
+
+        /** Another repository or another Gradle build that happens to live inside this one. */
+        private fun isSeparate(folder: File) =
+            listOf(".git", "settings.gradle", "settings.gradle.kts").any { File(folder, it).exists() }
 
         /** Makes the scenarios in [project] exactly [wanted]. */
         fun replace(project: File, sourceSet: String, wanted: List<ScenarioFile>) {

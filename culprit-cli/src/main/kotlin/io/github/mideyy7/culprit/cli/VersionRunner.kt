@@ -15,6 +15,8 @@ class RunOptions(
     val variant: String = "debug",
     /** Only run files that mention this scenario. */
     val scenario: String? = null,
+    /** Only run scenarios in this module, such as `:app`. */
+    val module: String? = null,
     val timing: Boolean = false,
     val progress: (String) -> Unit = {},
 )
@@ -50,9 +52,11 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
     fun scenariosAt(commit: String): List<ScenarioFile> {
         val project = checkOut(commit, "head")
         val found = ScenarioFile.find(project, options.runner.sourceSet)
+            .filter { options.module == null || it.module == options.module }
         if (found.isEmpty()) {
             throw CulpritError(
-                "No scenarios found. Culprit looks for Kotlin files that use CulpritRule in src/${options.runner.sourceSet}",
+                "No scenarios found${options.module?.let { " in $it" }.orEmpty()}. " +
+                    "Culprit looks for Kotlin files that use CulpritRule in src/${options.runner.sourceSet}",
             )
         }
         val wanted = options.scenario ?: return found

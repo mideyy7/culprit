@@ -23,6 +23,8 @@ class ScenarioFileTest {
         write("feature/chat/src/test/java/app/chat/OtherTest.kt", "class OtherTest { val text = \"val a = CulpritRule()\" }")
         write("feature/chat/src/androidTest/java/app/chat/DeviceScenarios.kt", scenario)
         write("feature/chat/build/src/test/java/Copy.kt", scenario)
+        write("tools/demo/settings.gradle.kts", "")
+        write("tools/demo/app/src/test/java/Demo.kt", scenario)
         val found = ScenarioFile.find(folder.root, "test").single()
         assertEquals(":feature:chat", found.module)
         assertEquals(listOf("app.chat.ChatScenarios"), found.classes)
