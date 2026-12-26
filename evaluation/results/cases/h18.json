@@ -1,0 +1,11 @@
+{
+  "id": "h18",
+  "app": "jetchat",
+  "what": "Move the day divider's line to its own file",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.4,
+  "baseWasSaved": true,
+  "worse": []
+}

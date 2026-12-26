@@ -1,0 +1,28 @@
+{
+  "id": "s15",
+  "app": "jetchat",
+  "what": "Read the scroll position directly instead of through derivedStateOf",
+  "slowdown": "scroll position read directly",
+  "expected": {
+    "scenario": "conversation_scroll",
+    "composable": "Messages"
+  },
+  "exitCode": 1,
+  "seconds": 14.8,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "conversation_scroll",
+      "composable": "com.example.compose.jetchat.conversation.Messages",
+      "likelyCause": true,
+      "recompositions": [
+        2,
+        4
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "h19",
+  "app": "jetchat",
+  "what": "Put the send button's label in a box",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.2,
+  "baseWasSaved": true,
+  "worse": []
+}

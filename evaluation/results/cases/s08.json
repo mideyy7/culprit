@@ -1,0 +1,14 @@
+{
+  "id": "s08",
+  "app": "devcore",
+  "what": "Sort the task examples again on every keystroke",
+  "slowdown": "missing remember",
+  "expected": {
+    "scenario": "new_task_typing",
+    "composable": "NewTaskScreen"
+  },
+  "exitCode": 0,
+  "seconds": 12.9,
+  "baseWasSaved": true,
+  "worse": []
+}

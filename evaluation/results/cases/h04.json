@@ -1,0 +1,11 @@
+{
+  "id": "h04",
+  "app": "devcore",
+  "what": "Extract the repository label from the run card",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 11.9,
+  "baseWasSaved": true,
+  "worse": []
+}

@@ -24,3 +24,6 @@ captures/
 # Python (evaluation charts)
 __pycache__/
 .venv/
+
+# Evaluation checkouts
+evaluation/work/

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Normally generated from google-services.json, which the evaluation does not use. -->
+    <string name="default_web_client_id" translatable="false">unused</string>
+</resources>

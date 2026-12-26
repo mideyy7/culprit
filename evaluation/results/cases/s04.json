@@ -1,0 +1,41 @@
+{
+  "id": "s04",
+  "app": "devcore",
+  "what": "Show the position in the runs heading, read straight from the scroll state",
+  "slowdown": "scroll position read directly",
+  "expected": {
+    "scenario": "runs_scroll",
+    "composable": "RunsScreen"
+  },
+  "exitCode": 1,
+  "seconds": 11.5,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "runs_scroll",
+      "composable": "com.devclaw.dashboard.ui.screens.RunsScreen",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "runs_scroll",
+      "composable": "com.devclaw.dashboard.ui.screens.RunsScreen.<anonymous>.<anonymous>.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        18
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

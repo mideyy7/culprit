@@ -1,0 +1,11 @@
+{
+  "id": "h12",
+  "app": "meetspot",
+  "what": "Extract the heading of the find screen",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.7,
+  "baseWasSaved": true,
+  "worse": []
+}

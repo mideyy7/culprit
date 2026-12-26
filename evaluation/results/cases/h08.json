@@ -1,0 +1,11 @@
+{
+  "id": "h08",
+  "app": "devcore",
+  "what": "Add a long comment above the terminal, which moves every line",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.0,
+  "baseWasSaved": true,
+  "worse": []
+}

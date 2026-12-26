@@ -1,0 +1,14 @@
+{
+  "id": "s11",
+  "app": "meetspot",
+  "what": "Tidy the names into a new list before showing the place cards",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "results_update",
+    "composable": "PlaceCard"
+  },
+  "exitCode": 0,
+  "seconds": 12.9,
+  "baseWasSaved": true,
+  "worse": []
+}

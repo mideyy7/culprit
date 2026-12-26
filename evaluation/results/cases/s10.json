@@ -1,0 +1,93 @@
+{
+  "id": "s10",
+  "app": "meetspot",
+  "what": "Pass the whole screen state to the travel mode menu",
+  "slowdown": "state read too high",
+  "expected": {
+    "scenario": "find_typing",
+    "composable": "TravelModeDropdown"
+  },
+  "exitCode": 1,
+  "seconds": 13.7,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.TravelModeDropdown.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

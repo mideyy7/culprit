@@ -1,0 +1,11 @@
+{
+  "id": "h20",
+  "app": "jetchat",
+  "what": "Put the message text in a local variable",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.7,
+  "baseWasSaved": true,
+  "worse": []
+}

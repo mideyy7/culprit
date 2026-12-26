@@ -1,0 +1,54 @@
+{
+  "id": "s18",
+  "app": "jetchat",
+  "what": "Give the selector row a new style object",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "conversation_typing",
+    "composable": "UserInputSelector"
+  },
+  "exitCode": 1,
+  "seconds": 13.6,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "conversation_emoji",
+      "composable": "com.example.compose.jetchat.conversation.UserInputSelector",
+      "likelyCause": true,
+      "recompositions": [
+        2,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.UserInputSelector",
+      "likelyCause": true,
+      "recompositions": [
+        2,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.UserInputSelector",
+      "likelyCause": true,
+      "recompositions": [
+        1,
+        6
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

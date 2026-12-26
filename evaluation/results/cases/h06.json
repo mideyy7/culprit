@@ -1,0 +1,11 @@
+{
+  "id": "h06",
+  "app": "devcore",
+  "what": "Extract the task examples into their own composable",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.0,
+  "baseWasSaved": true,
+  "worse": []
+}

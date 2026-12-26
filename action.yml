@@ -1,0 +1,38 @@
+name: Culprit
+description: Finds Compose changes that make screens recompose more, and comments on the pull request.
+inputs:
+  module:
+    description: Gradle module that holds the scenarios, such as :app. Every module by default.
+    default: ""
+  project:
+    description: Folder of the Gradle project inside the repository.
+    default: .
+  variant:
+    description: Build variant to test.
+    default: debug
+  fail-on-regression:
+    description: Fail the check when something got worse.
+    default: "true"
+  github-token:
+    description: Token that can write pull request comments.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Build the culprit command
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: ./gradlew --quiet :culprit-cli:installDist
+    - name: Compare with the target branch and comment
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        MODULE: ${{ inputs.module }}
+        PROJECT: ${{ inputs.project }}
+        VARIANT: ${{ inputs.variant }}
+        FAIL_ON_REGRESSION: ${{ inputs.fail-on-regression }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PULL_REQUEST: ${{ github.event.pull_request.number }}
+      run: bash "$ACTION_PATH/scripts/comment-on-pull-request.sh"

@@ -1,0 +1,28 @@
+{
+  "id": "s06",
+  "app": "devcore",
+  "what": "Give the summary line a new style object",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "terminal_events",
+    "composable": "SummaryLine"
+  },
+  "exitCode": 1,
+  "seconds": 15.4,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "terminal_events",
+      "composable": "com.devclaw.dashboard.ui.components.SummaryLine",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        5
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

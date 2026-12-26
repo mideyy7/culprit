@@ -1,0 +1,11 @@
+{
+  "id": "h14",
+  "app": "meetspot",
+  "what": "Add a little space inside the place cards",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.9,
+  "baseWasSaved": true,
+  "worse": []
+}
