@@ -15,4 +15,7 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-publishing { publications { create<MavenPublication>("maven") { from(components["java"]) } } }
+publishing {
+    publications { create<MavenPublication>("maven") { from(components["java"]) } }
+    repositories { maven { name = "bundled"; url = uri(rootProject.layout.buildDirectory.dir("repo")) } }
+}

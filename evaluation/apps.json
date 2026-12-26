@@ -1,0 +1,28 @@
+{
+  "devcore": {
+    "url": "https://github.com/mideyy7/GDG-Hackathon.git",
+    "commit": "7a316ae56de6b02af5ee6228aa7b3606ee0d2f2e",
+    "folder": "apps/dashboard-android",
+    "remove": [
+      "app/src/test"
+    ],
+    "keep": [
+      "app/src/test/java/com/devclaw/dashboard/data/FakeDashboardRepository.kt"
+    ]
+  },
+  "meetspot": {
+    "url": "https://github.com/mideyy7/MeetSpot.git",
+    "commit": "347eb50370173fd1ed6f024fa95ef8ad2a4b5270",
+    "folder": "android",
+    "remove": [
+      "app/src/test"
+    ],
+    "keep": [
+      "app/src/test/java/com/meetspot/app/data/FakeLocationHelper.kt",
+      "app/src/test/java/com/meetspot/app/data/repository/FakeAuthRepository.kt",
+      "app/src/test/java/com/meetspot/app/data/repository/FakeGroupRoomRepository.kt",
+      "app/src/test/java/com/meetspot/app/data/repository/FakeProfileRepository.kt",
+      "app/src/test/java/com/meetspot/app/data/repository/FakeRecommendRepository.kt"
+    ]
+  }
+}

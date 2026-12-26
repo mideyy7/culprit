@@ -1,0 +1,23 @@
+// Applied by the culprit command to both versions, so neither has to declare the library itself.
+def repo = System.getenv("CULPRIT_REPO")
+def version = System.getenv("CULPRIT_VERSION")
+
+beforeSettings { settings ->
+    settings.dependencyResolutionManagement.repositories {
+        maven {
+            name = "culprit"
+            url = uri(repo)
+            content { includeGroup("io.github.mideyy7.culprit") }
+        }
+    }
+}
+
+allprojects { project ->
+    ["com.android.application", "com.android.library"].each { plugin ->
+        project.plugins.withId(plugin) {
+            ["testImplementation", "androidTestImplementation"].each { configuration ->
+                project.dependencies.add(configuration, "io.github.mideyy7.culprit:culprit-runtime:$version")
+            }
+        }
+    }
+}

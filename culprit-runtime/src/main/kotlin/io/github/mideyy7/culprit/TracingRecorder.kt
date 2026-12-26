@@ -93,8 +93,9 @@ internal class TracingRecorder : RecompositionRecorder {
         }
 
         // Only called for a scope that read the changed state itself, not for the children it re-runs.
+        // The value is null when there was no state read, for example when a lambda captured a new value.
         override fun onScopeInvalidated(scope: RecomposeScope, value: Any?) {
-            invalidatedScopes.add(scope)
+            if (value != null) invalidatedScopes.add(scope)
         }
 
         // Reached without a trace event when Compose skipped the body.
