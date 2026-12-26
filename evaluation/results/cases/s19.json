@@ -1,0 +1,14 @@
+{
+  "id": "s19",
+  "app": "jetchat",
+  "what": "Do slow work each time a message is formatted",
+  "slowdown": "slow work in composition",
+  "expected": {
+    "scenario": "conversation_send",
+    "composable": "messageFormatter"
+  },
+  "exitCode": 0,
+  "seconds": 14.0,
+  "baseWasSaved": true,
+  "worse": []
+}

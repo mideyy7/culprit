@@ -1,0 +1,93 @@
+{
+  "id": "s17",
+  "app": "jetchat",
+  "what": "Show the draft's length in the title bar",
+  "slowdown": "state read too high",
+  "expected": {
+    "scenario": "conversation_typing",
+    "composable": "ConversationContent"
+  },
+  "exitCode": 1,
+  "seconds": 13.1,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.ConversationContent.<anonymous>",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        1
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.ChannelNameBar.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        2
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.ChannelNameBar",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        1
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.ConversationContent.<anonymous>",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        5
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.ChannelNameBar.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        10
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.ChannelNameBar",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        5
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "s05",
+  "app": "devcore",
+  "what": "Drop the keys from the repositories list",
+  "slowdown": "missing list keys",
+  "expected": {
+    "scenario": "repos_search",
+    "composable": "RepositoriesScreen"
+  },
+  "exitCode": 1,
+  "seconds": 14.3,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "repos_search",
+      "composable": "com.devclaw.dashboard.ui.screens.RepositoriesScreen.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>",
+      "likelyCause": true,
+      "recompositions": [
+        8,
+        9
+      ],
+      "creations": [
+        1,
+        0
+      ]
+    },
+    {
+      "scenario": "repos_search",
+      "composable": "com.devclaw.dashboard.ui.screens.RepositoriesScreen.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        8,
+        9
+      ],
+      "creations": [
+        1,
+        0
+      ]
+    }
+  ]
+}

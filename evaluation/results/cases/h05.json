@@ -1,0 +1,11 @@
+{
+  "id": "h05",
+  "app": "devcore",
+  "what": "Move SummaryLine to its own file",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 11.1,
+  "baseWasSaved": true,
+  "worse": []
+}

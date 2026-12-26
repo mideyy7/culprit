@@ -1,0 +1,11 @@
+{
+  "id": "h02",
+  "app": "devcore",
+  "what": "Rename StageBadge to StagePill",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.2,
+  "baseWasSaved": true,
+  "worse": []
+}

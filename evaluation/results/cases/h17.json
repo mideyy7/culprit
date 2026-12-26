@@ -1,0 +1,11 @@
+{
+  "id": "h17",
+  "app": "jetchat",
+  "what": "Extract the avatar from the message",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 12.4,
+  "baseWasSaved": true,
+  "worse": []
+}

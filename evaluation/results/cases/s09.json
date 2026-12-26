@@ -1,0 +1,67 @@
+{
+  "id": "s09",
+  "app": "meetspot",
+  "what": "Give both location fields a new hint object",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "find_minutes",
+    "composable": "LocationField"
+  },
+  "exitCode": 1,
+  "seconds": 12.4,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.LocationField",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        6
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.LocationField.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        12
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.LocationField",
+      "likelyCause": true,
+      "recompositions": [
+        3,
+        6
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.LocationField.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        6,
+        12
+      ],
+      "creations": [
+        0,
+        1
+      ]
+    }
+  ]
+}

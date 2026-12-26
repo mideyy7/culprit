@@ -1,0 +1,11 @@
+{
+  "id": "h07",
+  "app": "devcore",
+  "what": "Reword a heading on the plan card",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 11.9,
+  "baseWasSaved": true,
+  "worse": []
+}

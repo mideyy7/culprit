@@ -1,0 +1,67 @@
+{
+  "id": "s12",
+  "app": "meetspot",
+  "what": "Rebuild the meeting time on every composition",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "find_typing",
+    "composable": "DateTimeField"
+  },
+  "exitCode": 1,
+  "seconds": 12.2,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.components.DateTimeField",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.components.DateTimeField.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.components.DateTimeField",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.components.DateTimeField.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

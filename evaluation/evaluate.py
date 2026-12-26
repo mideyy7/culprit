@@ -4,6 +4,8 @@
     evaluate.py check            every edit still applies, without building anything
     evaluate.py probe  [ids]     confirm each slowdown is real, without using Culprit's recorder
     evaluate.py run    [ids]     run `culprit compare` on every case
+    evaluate.py self             compare each app with itself, 20 times in all, always running both sides
+    evaluate.py search           plant slowdowns in a 16-commit history and look for them
     evaluate.py report           summarise what has been run
 
 Needs evaluation/prepare.py and `./gradlew :culprit-cli:installDist` first. Results are kept per
@@ -13,6 +15,7 @@ they are named.
 import json
 import os
 import pathlib
+import random
 import statistics
 import subprocess
 import sys
@@ -24,6 +27,19 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 WORK = HERE / "work"
 RESULTS = HERE / "results"
+APPS = ["devcore", "meetspot", "jetchat"]
+SELF_COMPARISONS = 20
+HISTORY = 16
+NOTES = {  # Why a case went wrong, by id.
+    "s02": "The counts rose in the list's item lambda in `RunsScreen`, one level above `RunCard`. That is where the missing key is, but it is not what the case expected",
+    "s05": "Culprit reported a regression, which is a false alarm. Without keys, Compose reuses a row where it used to create one, so a creation became a recomposition and the total stayed the same",
+    "s07": "The slow code runs as often as `SummaryCards` always did. Only its duration changed",
+    "s08": "The examples are sorted again on every keystroke, but `NewTaskScreen` already recomposed on every keystroke",
+    "s11": "Compose skipped `PlaceCard` both before and after, so the new list cost nothing extra. Culprit rightly reported nothing",
+    "s13": "`ResultsPanel` runs as often as before. Only its duration changed",
+    "s19": "Each message is formatted as often as before. Only the duration changed",
+}
+SEARCHED = {"s03", "s06", "s09", "s10", "s16", "s18"}  # Two per app.
 CULPRIT = ROOT / "culprit-cli/build/install/culprit/bin/culprit"
 INIT_SCRIPT = ROOT / "culprit-cli/src/main/resources/culprit.init.gradle"
 
@@ -168,6 +184,51 @@ def probe(case):
     print(f"{case.id:18} {base:4} -> {head:4}  {'real' if head > base else 'NOT REAL'}", flush=True)
 
 
+def same_version():
+    """Any regression here is a false alarm, since both sides are the same commit."""
+    runs = []
+    for number in range(SELF_COMPARISONS):
+        app = APPS[number % len(APPS)]
+        reset(app)
+        started = time.time()
+        done = subprocess.run([str(CULPRIT), "compare", "--base", "main", "--head", "main", "--fresh"],
+                              cwd=WORK / app, capture_output=True, text=True)
+        if done.returncode == 2:
+            raise RuntimeError(done.stderr[-1500:])
+        runs.append({"app": app, "exitCode": done.returncode, "seconds": round(time.time() - started, 1)})
+        print(runs[-1], flush=True)
+    alarms = sum(run["exitCode"] for run in runs)
+    (RESULTS / "same-version.json").write_text(json.dumps({"comparisons": len(runs), "falseAlarms": alarms, "runs": runs}, indent=2) + "\n")
+
+
+def search():
+    """Hides each slowdown at a random place (fixed seed) among commits that only add unrelated code."""
+    places, found = random.Random(16), []
+    for case in [c for c in SLOWDOWNS if c.id in SEARCHED]:
+        planted = places.randint(2, HISTORY)
+        reset(case.app)
+        git(case.app, "checkout", "-q", "-B", "history")
+        for number in range(1, HISTORY + 1):
+            if number == planted:
+                apply(case)
+            filler = WORK / case.app / "app/src/main/java/filler/Filler.kt"
+            filler.parent.mkdir(parents=True, exist_ok=True)
+            filler.write_text(f"package filler\n\nconst val VERSION = {number}\n")
+            git(case.app, "add", "-A")
+            git(case.app, "commit", "-qm", f"Commit {number}")
+            if number == planted:
+                answer = git(case.app, "rev-parse", "HEAD")
+        reset(case.app)
+        started = time.time()
+        done = subprocess.run([str(CULPRIT), "bisect", "--good", "main", "--bad", "history", "--scenario", case.scenario],
+                              cwd=WORK / case.app, capture_output=True, text=True)
+        found.append({"id": case.id, "app": case.app, "commits": HISTORY, "planted": planted,
+                      "correct": bool(done.stdout) and done.stdout.splitlines()[0].endswith(f"Commit {planted}"),
+                      "exitCode": done.returncode, "seconds": round(time.time() - started, 1), "said": done.stdout.splitlines()[:1]})
+        print(found[-1], answer[:7], done.stderr[-500:] if done.returncode == 2 else "", flush=True)
+    (RESULTS / "commit-search.json").write_text(json.dumps(found, indent=2) + "\n")
+
+
 def function_name(composable):
     """`app.RunCard.<anonymous>` and `app.RunCard` both belong to RunCard."""
     return composable.split(".<")[0].split(".")[-1]
@@ -191,12 +252,58 @@ def report():
         "correctComposableNamed": len(named), "wrongComposable": [c.id for c, _ in caught if c not in named],
         "harmlessChanges": len(harmless), "falseAlarms": [c.id for c in alarms],
         "notConfirmed": [c.id for c in SLOWDOWNS if probes[c.id] and not probes[c.id]["real"]],
+        "notConfirmedButFlagged": [c.id for c, r in ran if r and r["exitCode"] == 1 and c.slowdown and not (probes[c.id] or {}).get("real")],
         "medianSecondsBothVersions": statistics.median(first) if first else None,
         "medianSecondsBaseSaved": statistics.median(later) if later else None,
         "notRun": missing + [f"probe {i}" for i, p in probes.items() if p is None],
     }
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
+    write_readme(summary)
+
+
+def write_readme(summary):
+    """Every figure in the README's results section comes from the files in evaluation/results/."""
+    same = json.loads((RESULTS / "same-version.json").read_text())
+    searches = json.loads((RESULTS / "commit-search.json").read_text())
+    confirmed, caught = summary["slowdownsConfirmed"], summary["slowdownsCaughtByCounts"]
+    by_id = {c.id: c for c in CASES}
+    kinds = {}
+    for case in SLOWDOWNS:
+        if case.id not in summary["notConfirmed"]:
+            kinds.setdefault(case.slowdown, []).append(case.id not in summary["missed"])
+    lines = [
+        "## Results", "",
+        f"{len(SLOWDOWNS)} slowdowns and {len(HARMLESS)} harmless changes (renames, extracted composables, moved files, new wording) "
+        "were made to three real apps: [DevCore](https://github.com/mideyy7/GDG-Hackathon), [MeetSpot](https://github.com/mideyy7/MeetSpot) and Google's "
+        "[Jetchat](https://github.com/android/compose-samples/tree/main/Jetchat). They were written and committed before Culprit "
+        f"first ran on them. A separate check that does not use Culprit confirmed that {confirmed} of the {len(SLOWDOWNS)} really run their "
+        "code more often. The others are left out of the slowdown figures and listed below.", "",
+        "| Measure | Result |", "|---|---|",
+        f"| Slowdowns caught, by counts alone | {caught} of {confirmed} |",
+        "| Slowdowns caught, by counts and timing | not measured, needs a real device |",
+        f"| False alarms on harmless changes | {len(summary['falseAlarms'])} of {summary['harmlessChanges']} |",
+        f"| Flagged, though the check found no extra work | {len(summary['notConfirmedButFlagged'])} of {len(summary['notConfirmed'])} |",
+        f"| False alarms comparing a version with itself | {same['falseAlarms']} of {same['comparisons']} |",
+        f"| Expected composable named as a likely cause | {summary['correctComposableNamed']} of {caught} caught |",
+        f"| Correct commit found among {searches[0]['commits']} | {sum(s['correct'] for s in searches)} of {len(searches)} |",
+        f"| Median time to compare, base already saved | {summary['medianSecondsBaseSaved']:.0f} s |",
+        f"| Median time to compare, both versions run | {statistics.median(r['seconds'] for r in same['runs']):.0f} s |",
+        "", f"Times are from an 8 GB M1 MacBook that was short of memory. Running both versions took between {min(r['seconds'] for r in same['runs']):.0f} "
+        f"and {max(r['seconds'] for r in same['runs']):.0f} seconds. {sum('rerun' in s for s in searches)} of the commit searches "
+        "was run again after the computer ran out of disk space.", "",
+        "| Kind of slowdown | Caught |", "|---|---|",
+        *[f"| {kind[0].upper() + kind[1:]} | {sum(hits)} of {len(hits)} |" for kind, hits in kinds.items()], "",
+    ]
+    for title, ids in (("Missed", summary["missed"]), ("Caught, but a different composable was named", summary["wrongComposable"]),
+                       ("Left out, because the check did not confirm a slowdown", summary["notConfirmed"])):
+        if ids:
+            lines += [f"**{title}:**", "", *[f"- {by_id[i].what} ({by_id[i].slowdown}, `{i}`)" + (f". {NOTES[i]}" if i in NOTES else "") for i in ids], ""]
+    lines.append("Raw results: [evaluation/results](evaluation/results). The changes themselves: [evaluation/cases.py](evaluation/cases.py).")
+    readme = ROOT / "README.md"
+    before, rest = readme.read_text().split("<!-- results:start -->")
+    after = rest.split("<!-- results:end -->")[1]
+    readme.write_text(before + "<!-- results:start -->\n" + "\n".join(lines) + "\n<!-- results:end -->" + after)
 
 
 if __name__ == "__main__":
@@ -205,6 +312,10 @@ if __name__ == "__main__":
         check()
     elif command == "report":
         report()
+    elif command == "self":
+        same_version()
+    elif command == "search":
+        search()
     else:
         kind, action = {"run": ("cases", run), "probe": ("probes", probe)}[command]
         pool = [c for c in (SLOWDOWNS + HARMLESS if not names else CASES) if command == "run" or c.slowdown]

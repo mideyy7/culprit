@@ -1,0 +1,14 @@
+{
+  "id": "s13",
+  "app": "meetspot",
+  "what": "Score every place while composing the results",
+  "slowdown": "slow work in composition",
+  "expected": {
+    "scenario": "results_update",
+    "composable": "ResultsPanel"
+  },
+  "exitCode": 0,
+  "seconds": 12.8,
+  "baseWasSaved": true,
+  "worse": []
+}

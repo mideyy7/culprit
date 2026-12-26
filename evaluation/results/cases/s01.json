@@ -1,0 +1,28 @@
+{
+  "id": "s01",
+  "app": "devcore",
+  "what": "Give every run card a new style object",
+  "slowdown": "new object every time",
+  "expected": {
+    "scenario": "runs_filter",
+    "composable": "RunCard"
+  },
+  "exitCode": 1,
+  "seconds": 65.6,
+  "baseWasSaved": false,
+  "worse": [
+    {
+      "scenario": "runs_filter",
+      "composable": "com.devclaw.dashboard.ui.components.RunCard",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        5
+      ],
+      "creations": [
+        2,
+        2
+      ]
+    }
+  ]
+}

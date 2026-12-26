@@ -1,0 +1,11 @@
+{
+  "id": "h11",
+  "app": "meetspot",
+  "what": "Extract the journey times from the place card",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.1,
+  "baseWasSaved": true,
+  "worse": []
+}

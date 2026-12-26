@@ -1,0 +1,11 @@
+{
+  "id": "h16",
+  "app": "jetchat",
+  "what": "Rename ClickableMessage",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.0,
+  "baseWasSaved": true,
+  "worse": []
+}

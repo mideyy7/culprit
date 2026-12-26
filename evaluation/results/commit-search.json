@@ -1,0 +1,75 @@
+[
+  {
+    "id": "s03",
+    "app": "devcore",
+    "commits": 16,
+    "planted": 7,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 167.9,
+    "said": [
+      "34d0b20 Commit 7"
+    ]
+  },
+  {
+    "id": "s06",
+    "app": "devcore",
+    "commits": 16,
+    "planted": 9,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 86.7,
+    "said": [
+      "e5295ae Commit 9"
+    ]
+  },
+  {
+    "id": "s09",
+    "app": "meetspot",
+    "commits": 16,
+    "planted": 9,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 145.4,
+    "said": [
+      "02ad19f Commit 9"
+    ]
+  },
+  {
+    "id": "s10",
+    "app": "meetspot",
+    "commits": 16,
+    "planted": 6,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 106.4,
+    "said": [
+      "711401b Commit 6"
+    ]
+  },
+  {
+    "id": "s16",
+    "app": "jetchat",
+    "commits": 16,
+    "planted": 8,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 119.8,
+    "said": [
+      "92d6f6b Commit 8"
+    ]
+  },
+  {
+    "id": "s18",
+    "app": "jetchat",
+    "commits": 16,
+    "planted": 5,
+    "correct": true,
+    "exitCode": 0,
+    "seconds": 83,
+    "said": [
+      "cc27095 Commit 5"
+    ],
+    "rerun": "The first attempt stopped partway because the computer ran out of disk space. This is the same search on the same commits, run again."
+  }
+]

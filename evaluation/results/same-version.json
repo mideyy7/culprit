@@ -1,0 +1,106 @@
+{
+  "comparisons": 20,
+  "falseAlarms": 0,
+  "runs": [
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 31.4
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 28.6
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 40.6
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 32.0
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 40.9
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 30.2
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 56.5
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 40.3
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 51.9
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 31.9
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 50.6
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 64.9
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 78.5
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 68.4
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 78.6
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 54.0
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 127.2
+    },
+    {
+      "app": "jetchat",
+      "exitCode": 0,
+      "seconds": 110.1
+    },
+    {
+      "app": "devcore",
+      "exitCode": 0,
+      "seconds": 63.8
+    },
+    {
+      "app": "meetspot",
+      "exitCode": 0,
+      "seconds": 42.9
+    }
+  ]
+}

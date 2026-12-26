@@ -1,0 +1,132 @@
+{
+  "id": "s20",
+  "app": "jetchat",
+  "what": "Key the record button by the draft, so it is rebuilt on every keystroke",
+  "slowdown": "content thrown away",
+  "expected": {
+    "scenario": "conversation_typing",
+    "composable": "RecordButton"
+  },
+  "exitCode": 1,
+  "seconds": 12.8,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "conversation_emoji",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        2
+      ]
+    },
+    {
+      "scenario": "conversation_emoji",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        20
+      ]
+    },
+    {
+      "scenario": "conversation_emoji",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        2
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        2
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        20
+      ]
+    },
+    {
+      "scenario": "conversation_send",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        2
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        5
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        50
+      ]
+    },
+    {
+      "scenario": "conversation_typing",
+      "composable": "com.example.compose.jetchat.conversation.RecordButton.<anonymous>.<anonymous>",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        0
+      ],
+      "creations": [
+        0,
+        5
+      ]
+    }
+  ]
+}

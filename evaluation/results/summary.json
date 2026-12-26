@@ -1,0 +1,26 @@
+{
+  "slowdownsConfirmed": 18,
+  "slowdownsCaughtByCounts": 14,
+  "missed": [
+    "s07",
+    "s08",
+    "s13",
+    "s19"
+  ],
+  "correctComposableNamed": 13,
+  "wrongComposable": [
+    "s02"
+  ],
+  "harmlessChanges": 20,
+  "falseAlarms": [],
+  "notConfirmed": [
+    "s05",
+    "s11"
+  ],
+  "notConfirmedButFlagged": [
+    "s05"
+  ],
+  "medianSecondsBothVersions": 65.6,
+  "medianSecondsBaseSaved": 12.9,
+  "notRun": []
+}

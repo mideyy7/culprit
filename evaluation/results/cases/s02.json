@@ -1,0 +1,67 @@
+{
+  "id": "s02",
+  "app": "devcore",
+  "what": "Drop the keys from the runs list",
+  "slowdown": "missing list keys",
+  "expected": {
+    "scenario": "runs_filter",
+    "composable": "RunCard"
+  },
+  "exitCode": 1,
+  "seconds": 14.6,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "runs_filter",
+      "composable": "com.devclaw.dashboard.ui.screens.RunsScreen.<anonymous>.<anonymous>.<anonymous>.<anonymous>.<anonymous>",
+      "likelyCause": true,
+      "recompositions": [
+        5,
+        6
+      ],
+      "creations": [
+        2,
+        0
+      ]
+    },
+    {
+      "scenario": "runs_filter",
+      "composable": "com.devclaw.dashboard.ui.components.RunCard",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        4
+      ],
+      "creations": [
+        2,
+        0
+      ]
+    },
+    {
+      "scenario": "runs_filter",
+      "composable": "com.devclaw.dashboard.ui.components.Box",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        2
+      ],
+      "creations": [
+        2,
+        0
+      ]
+    },
+    {
+      "scenario": "runs_filter",
+      "composable": "com.devclaw.dashboard.ui.components.StatusBadge",
+      "likelyCause": false,
+      "recompositions": [
+        0,
+        2
+      ],
+      "creations": [
+        2,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "s14",
+  "app": "meetspot",
+  "what": "Work out whether the form is ready at the top of the screen",
+  "slowdown": "state read too high",
+  "expected": {
+    "scenario": "find_typing",
+    "composable": "FindScreen"
+  },
+  "exitCode": 1,
+  "seconds": 12.4,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "find_minutes",
+      "composable": "com.meetspot.app.ui.screens.FindScreen",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "find_typing",
+      "composable": "com.meetspot.app.ui.screens.FindScreen",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

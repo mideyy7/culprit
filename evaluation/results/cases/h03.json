@@ -1,0 +1,11 @@
+{
+  "id": "h03",
+  "app": "devcore",
+  "what": "Rename the log row's parameter",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 11.5,
+  "baseWasSaved": true,
+  "worse": []
+}

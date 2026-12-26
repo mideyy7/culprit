@@ -1,0 +1,11 @@
+{
+  "id": "h13",
+  "app": "meetspot",
+  "what": "Rename the place card and its parameter",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.2,
+  "baseWasSaved": true,
+  "worse": []
+}

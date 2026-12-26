@@ -1,0 +1,11 @@
+{
+  "id": "h10",
+  "app": "meetspot",
+  "what": "Rename the location field composable",
+  "slowdown": null,
+  "expected": null,
+  "exitCode": 0,
+  "seconds": 13.6,
+  "baseWasSaved": true,
+  "worse": []
+}

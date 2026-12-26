@@ -1,0 +1,28 @@
+{
+  "id": "s03",
+  "app": "devcore",
+  "what": "Work out whether the refinement is empty at the top of the plan card",
+  "slowdown": "state read too high",
+  "expected": {
+    "scenario": "plan_refine",
+    "composable": "PlanCard"
+  },
+  "exitCode": 1,
+  "seconds": 11.9,
+  "baseWasSaved": true,
+  "worse": [
+    {
+      "scenario": "plan_refine",
+      "composable": "com.devclaw.dashboard.ui.components.PlanCard",
+      "likelyCause": true,
+      "recompositions": [
+        0,
+        3
+      ],
+      "creations": [
+        0,
+        0
+      ]
+    }
+  ]
+}

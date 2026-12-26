@@ -1,0 +1,14 @@
+{
+  "id": "s07",
+  "app": "devcore",
+  "what": "Count words in every event while composing the summary",
+  "slowdown": "slow work in composition",
+  "expected": {
+    "scenario": "terminal_events",
+    "composable": "SummaryCards"
+  },
+  "exitCode": 0,
+  "seconds": 13.3,
+  "baseWasSaved": true,
+  "worse": []
+}
