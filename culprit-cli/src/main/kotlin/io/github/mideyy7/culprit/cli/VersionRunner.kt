@@ -6,6 +6,7 @@ import java.io.File
 import java.nio.channels.FileChannel
 import java.nio.channels.OverlappingFileLockException
 import java.nio.file.StandardOpenOption
+import java.security.MessageDigest
 import javax.xml.parsers.DocumentBuilderFactory
 
 enum class Runner(val sourceSet: String) { JVM("test"), DEVICE("androidTest") }
@@ -18,6 +19,8 @@ class RunOptions(
     /** Only run scenarios in this module, such as `:app`. */
     val module: String? = null,
     val timing: Boolean = false,
+    /** Run every version again, even if its results are already known. */
+    val fresh: Boolean = false,
     val progress: (String) -> Unit = {},
 )
 
@@ -70,6 +73,30 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
      * A scenario file that does not compile against this version is dropped and the build is retried.
      */
     fun run(commit: String, role: String, scenarios: List<ScenarioFile>): VersionResult {
+        // Counts on the computer depend only on the commit, the scenarios and these options.
+        val reusable = options.runner == Runner.JVM && !options.timing
+        val saved = File(home, "saved/${key(commit, scenarios)}")
+        if (reusable && !options.fresh && saved.isDirectory) {
+            options.progress("Using the saved results for ${git.describe(commit)}")
+            return VersionResult(read(listOf(saved)))
+        }
+        val version = buildAndRun(commit, role, scenarios)
+        if (reusable && version.results.isNotEmpty() && version.failedTests.isEmpty() && version.uncompiled.isEmpty()) {
+            saved.deleteRecursively()
+            saved.mkdirs()
+            version.results.forEach { File(saved, "${it.scenario}.json").writeText(it.toJson()) }
+        }
+        return version
+    }
+
+    private fun key(commit: String, scenarios: List<ScenarioFile>): String {
+        val parts = listOf(commit, git.projectPath, options.variant, options.scenario.orEmpty(), library.fingerprint) +
+            scenarios.flatMap { listOf(it.path, it.text) }
+        val digest = MessageDigest.getInstance("SHA-256").digest(parts.joinToString("\u0000").toByteArray())
+        return digest.take(12).joinToString("") { "%02x".format(it) }
+    }
+
+    private fun buildAndRun(commit: String, role: String, scenarios: List<ScenarioFile>): VersionResult {
         val project = checkOut(commit, role)
         val remaining = scenarios.toMutableList()
         val dropped = mutableListOf<String>()
@@ -145,6 +172,10 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
         val folders = if (options.runner == Runner.JVM) listOf(output) else moduleFolders(project, scenarios).map {
             File(it, "build/outputs/connected_android_test_additional_output")
         }
+        return read(folders)
+    }
+
+    private fun read(folders: List<File>): List<ScenarioResult> {
         val results = folders.flatMap { folder -> folder.walkTopDown().filter { it.extension == "json" } }
             .map { ScenarioResult.fromJson(it.readText()) }
         val repeated = results.groupBy { it.scenario }.filterValues { it.size > 1 }.keys
@@ -195,6 +226,10 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
 
 /** The library and init script that ship next to the command. */
 class BundledLibrary private constructor(val repository: File, val version: String) {
+    /** Changes whenever the library does, so results from an older one are not reused. */
+    val fingerprint: String = repository.walkTopDown().filter { it.extension == "aar" || it.extension == "jar" }
+        .sortedBy { it.name }.joinToString { "${it.name}:${it.readBytes().contentHashCode()}" }
+
     val initScript: File = File.createTempFile("culprit", ".init.gradle").apply {
         deleteOnExit()
         writeText(BundledLibrary::class.java.getResource("/culprit.init.gradle")!!.readText())

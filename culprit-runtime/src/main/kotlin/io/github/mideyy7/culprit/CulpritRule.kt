@@ -61,7 +61,8 @@ class CulpritRule internal constructor(
         )
 
     /**
-     * Runs [block] [repeats] times, each time with fresh content, and writes one result file.
+     * Runs [block] once to warm up and then [repeats] times, each time with fresh content, and
+     * writes one result file.
      *
      * Create the state a screen needs inside [block]. State created outside it carries over from one
      * repeat to the next, and the repeats will disagree.
@@ -74,11 +75,14 @@ class CulpritRule internal constructor(
         require(NAME.matches(name)) { "Scenario name '$name' may only use letters, digits, '_', '-' and '.'" }
         require(repeats >= 1) { "A scenario needs at least one repeat" }
         host()
-        val recordings = List(repeats) {
+        fun runOnce(): List<RecordedComposable> {
             val scope = Scope(name)
             scope.block()
-            checkNotNull(scope.recorded) { "Scenario '$name' never called measure { }" }
+            return checkNotNull(scope.recorded) { "Scenario '$name' never called measure { }" }
         }
+        // The first run fills image and font caches, which changes some counts, so it is thrown away.
+        runOnce()
+        val recordings = List(repeats) { runOnce() }
         return ScenarioResult(
             scenario = name,
             repeats = repeats,

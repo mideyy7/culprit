@@ -26,7 +26,9 @@ def prepare(name):
     if not source.exists():
         source.mkdir(parents=True)
         git("init", "-q", cwd=source)
-        git("fetch", "-q", "--depth", "1", app["url"], app["commit"], cwd=source)
+        git("remote", "add", "origin", app["url"], cwd=source)
+        git("sparse-checkout", "set", app["folder"], cwd=source)
+        git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", app["commit"], cwd=source)
         git("checkout", "-q", "FETCH_HEAD", cwd=source)
     if target.exists():
         shutil.rmtree(target)

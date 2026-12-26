@@ -24,5 +24,12 @@
       "app/src/test/java/com/meetspot/app/data/repository/FakeProfileRepository.kt",
       "app/src/test/java/com/meetspot/app/data/repository/FakeRecommendRepository.kt"
     ]
+  },
+  "jetchat": {
+    "url": "https://github.com/android/compose-samples.git",
+    "commit": "cfefe0a33730c29ec56319f854bcac68eacf7f45",
+    "folder": "Jetchat",
+    "remove": [],
+    "keep": []
   }
 }

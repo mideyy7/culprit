@@ -59,6 +59,7 @@ class RunSettings : OptionGroup("Running") {
         .enum<Runner> { it.name.lowercase() }.default(Runner.JVM)
     val variant by option(help = "Build variant to test (default: debug)").default("debug")
     val module by option(help = "Only run scenarios in this module, such as :app")
+    val fresh by option("--fresh", help = "Run both versions again instead of using saved results").flag()
 }
 
 class OutputSettings : OptionGroup("Output") {
@@ -111,6 +112,7 @@ class Compare : ReportingCommand("compare") {
             scenario = scenario,
             module = settings.module,
             timing = timing,
+            fresh = settings.fresh,
             progress = ::progress,
         )
         VersionRunner(git, options).use { runner ->
@@ -219,7 +221,7 @@ class Bisect : CliktCommand("bisect") {
         val badCommit = git.commit(bad)
         val commits = git.commitsBetween(goodCommit, badCommit)
         if (commits.isEmpty()) throw CulpritError("There are no commits between $good and $bad")
-        val options = RunOptions(settings.runner, settings.variant, scenario, settings.module, progress = { echo(it, err = true) })
+        val options = RunOptions(settings.runner, settings.variant, scenario, settings.module, fresh = settings.fresh, progress = { echo(it, err = true) })
         VersionRunner(git, options).use { runner ->
             val scenarios = runner.scenariosAt(badCommit)
             val before = build("good") { runner.run(goodCommit, "base", scenarios) }.results
