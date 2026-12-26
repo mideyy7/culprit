@@ -25,23 +25,31 @@ fun Report.toHtml(): String = buildString {
 private fun ScenarioComparison.toHtml(): String = buildString {
     appendLine("<section class=\"${verdict.name.lowercase()}\">")
     appendLine("<h2>${scenario.escaped()} <span class=\"verdict\">${verdict.label.lowercase()}</span></h2>")
-    if (composables.isNotEmpty()) {
-        val longest = composables.maxOf { maxOf(it.recompositions.base.max, it.recompositions.head.max) }.coerceAtLeast(1)
-        appendLine("<table><thead><tr><th>Composable</th><th>Recompositions</th><th>Created</th></tr></thead><tbody>")
-        composables.forEach { row ->
-            appendLine("<tr class=\"${row.change.name.lowercase()}\"><td><code>${displayName(row.name).escaped()}</code>")
-            if (row.likelyCause) append("<strong>likely cause</strong>")
-            appendLine("<small>${row.file.escaped()}:${row.line}</small></td>")
-            appendLine("<td>${bar("base", row.recompositions.base, longest)}${bar("head", row.recompositions.head, longest)}</td>")
-            val created = if (row.creations.change == Change.SAME) "${row.creations.head}" else row.creations.arrow()
-            appendLine("<td>${created.escaped()}</td></tr>")
-        }
-        appendLine("</tbody></table>")
+    val (same, changed) = composables.partition { it.change == Change.SAME }
+    if (changed.isNotEmpty()) append(table(changed))
+    if (same.isNotEmpty()) {
+        appendLine("<details><summary>${plural(same.size, "composable")} did not change</summary>")
+        append(table(same))
+        appendLine("</details>")
     }
     if (added.isNotEmpty()) appendLine("<p>Only in head: ${added.names()}</p>")
     if (removed.isNotEmpty()) appendLine("<p>Only in base: ${removed.names()}</p>")
     frames?.let { appendLine("<p>${it.describe().escaped()}</p>") }
     appendLine("</section>")
+}
+
+private fun table(composables: List<ComposableComparison>) = buildString {
+    val longest = composables.maxOf { maxOf(it.recompositions.base.max, it.recompositions.head.max) }.coerceAtLeast(1)
+    appendLine("<table><thead><tr><th>Composable</th><th>Recompositions</th><th>Created</th></tr></thead><tbody>")
+    composables.forEach { row ->
+        appendLine("<tr class=\"${row.change.name.lowercase()}\"><td><code>${displayName(row.name).escaped()}</code>")
+        if (row.likelyCause) append("<strong>likely cause</strong>")
+        appendLine("<small>${row.file.escaped()}:${row.line}</small></td>")
+        appendLine("<td>${bar("base", row.recompositions.base, longest)}${bar("head", row.recompositions.head, longest)}</td>")
+        val created = if (row.creations.change == Change.SAME) "${row.creations.head}" else row.creations.arrow()
+        appendLine("<td>${created.escaped()}</td></tr>")
+    }
+    appendLine("</tbody></table>")
 }
 
 private fun List<ComposableCounts>.names() =
