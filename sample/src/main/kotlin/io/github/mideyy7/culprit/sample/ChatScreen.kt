@@ -39,7 +39,7 @@ fun ChatScreen(state: ChatState) {
         ChatHeader("Friday plans")
         LazyColumn(Modifier.weight(1f)) {
             items(state.messages, key = { it.id }) { message ->
-                MessageRow(message, state.draft)
+                MessageRow(message)
             }
         }
         ChatInput(state)
@@ -52,8 +52,8 @@ fun ChatHeader(title: String) {
 }
 
 @Composable
-fun MessageRow(message: Message, draft: String) {
-    Text(if (draft == message.text) "Sent" else message.text, Modifier.fillMaxWidth().padding(vertical = 8.dp))
+fun MessageRow(message: Message) {
+    Text(message.text, Modifier.fillMaxWidth().padding(vertical = 8.dp))
 }
 
 @Composable
