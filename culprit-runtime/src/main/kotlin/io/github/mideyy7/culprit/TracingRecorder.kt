@@ -42,6 +42,7 @@ internal class TracingRecorder : RecompositionRecorder {
     private val counters = LinkedHashMap<String, Counter>()
     private val stack = ArrayDeque<Frame>()
     private val knownScopes: MutableSet<RecomposeScope> = Collections.newSetFromMap(IdentityHashMap())
+    private val invalidatedScopes: MutableSet<RecomposeScope> = Collections.newSetFromMap(IdentityHashMap())
     private val compositions = IdentityHashMap<ObservableComposition, CompositionObserverHandle>()
     private val registrations = mutableListOf<CompositionObserverHandle>()
     private var enteredScope: RecomposeScope? = null
@@ -57,7 +58,8 @@ internal class TracingRecorder : RecompositionRecorder {
             enteredScope = null
             // A composable without its own scope (inline, or returning a value) shares its caller's fate.
             val existing = if (scope != null) !knownScopes.add(scope) else stack.lastOrNull()?.existing ?: false
-            if (counting && source.isApp) count(source, existing)
+            val invalidated = scope != null && invalidatedScopes.remove(scope)
+            if (counting && source.isApp) count(source, existing, invalidated)
             stack.addLast(Frame(source.name.takeIf { source.isApp }, existing))
         }
 
@@ -66,13 +68,13 @@ internal class TracingRecorder : RecompositionRecorder {
         }
     }
 
-    private fun count(source: Source, existing: Boolean) {
+    private fun count(source: Source, existing: Boolean, invalidated: Boolean) {
         val counter = counters.getOrPut("${source.file}|${source.name}") {
             Counter(source.name, source.file, source.line)
         }
         if (existing) {
             counter.recompositions++
-            if (stack.isEmpty()) counter.selfStarted++
+            if (invalidated) counter.selfStarted++
         } else {
             counter.creations++
         }
@@ -85,10 +87,14 @@ internal class TracingRecorder : RecompositionRecorder {
         override fun onBeginComposition(composition: ObservableComposition) = Unit
         override fun onEndComposition(composition: ObservableComposition) = Unit
         override fun onReadInScope(scope: RecomposeScope, value: Any) = Unit
-        override fun onScopeInvalidated(scope: RecomposeScope, value: Any?) = Unit
 
         override fun onScopeEnter(scope: RecomposeScope) {
             enteredScope = scope
+        }
+
+        // Only called for a scope that read the changed state itself, not for the children it re-runs.
+        override fun onScopeInvalidated(scope: RecomposeScope, value: Any?) {
+            invalidatedScopes.add(scope)
         }
 
         // Reached without a trace event when Compose skipped the body.
@@ -98,6 +104,7 @@ internal class TracingRecorder : RecompositionRecorder {
 
         override fun onScopeDisposed(scope: RecomposeScope) {
             knownScopes.remove(scope)
+            invalidatedScopes.remove(scope)
         }
     }
 
@@ -150,6 +157,7 @@ internal class TracingRecorder : RecompositionRecorder {
         registrations.forEach { it.dispose() }
         registrations.clear()
         knownScopes.clear()
+        invalidatedScopes.clear()
         stack.clear()
         enteredScope = null
     }
