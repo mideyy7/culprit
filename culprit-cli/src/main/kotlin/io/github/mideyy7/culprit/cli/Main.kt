@@ -147,7 +147,7 @@ class Compare : ReportingCommand("compare") {
                 if (version.failedTests.isNotEmpty()) throw CulpritError("A scenario failed on $role: ${version.failedTests.first()}")
                 version.results.forEach { result ->
                     requireRealTimings(result)
-                    frames.getValue(role).getOrPut(result.scenario) { mutableListOf() } += result.framesMs
+                    frames.getValue(role).getOrPut(result.scenario) { mutableListOf() } += result.asOneRun()
                 }
             }
         }
@@ -171,6 +171,12 @@ class Compare : ReportingCommand("compare") {
         return Report(this.base, this.head, compared)
     }
 }
+
+/**
+ * Repeats inside one app launch share its memory layout and temperature, so they are not independent.
+ * Treating them as separate runs would make the interval look narrower than it is.
+ */
+internal fun ScenarioResult.asOneRun(): List<Double> = framesMs.flatten()
 
 internal fun requireRealTimings(result: ScenarioResult) {
     val environment = result.environment

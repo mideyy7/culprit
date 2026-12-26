@@ -134,7 +134,7 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
     private fun runGradle(project: File, scenarios: List<ScenarioFile>, output: File, log: File): Finished {
         val wrapper = File(project, if (isWindows) "gradlew.bat" else "gradlew")
         if (!wrapper.exists()) throw BuildFailed("There is no Gradle wrapper in $project")
-        val variant = if (options.timing) TIMING_VARIANT else options.variant
+        val variant = if (options.timing) timingVariant(options.variant) else options.variant
         val name = variant.replaceFirstChar(Char::uppercase)
         val arguments = scenarios.groupBy { it.module }.flatMap { (module, files) ->
             File(project, "${module.replace(':', '/').trimStart('/')}/build/test-results").deleteRecursively()
@@ -199,6 +199,13 @@ class VersionRunner(private val git: Git, private val options: RunOptions) : Aut
 
     companion object {
         const val TIMING_VARIANT = "culpritTiming"
+
+        /** The timing build type with the same flavours: `freeDebug` becomes `freeCulpritTiming`. */
+        internal fun timingVariant(variant: String): String {
+            val flavours = variant.removeSuffix("debug").removeSuffix("Debug").removeSuffix("release").removeSuffix("Release")
+            return if (flavours.isEmpty()) TIMING_VARIANT else flavours + TIMING_VARIANT.replaceFirstChar(Char::uppercase)
+        }
+
         private val COMPILE_ERROR = Regex("""^e: (?:file://)?(\S+?\.kt)[: ]""", RegexOption.MULTILINE)
         private val isWindows = System.getProperty("os.name").startsWith("Windows")
 

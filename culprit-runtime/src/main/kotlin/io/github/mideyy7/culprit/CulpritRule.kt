@@ -1,10 +1,12 @@
 package io.github.mideyy7.culprit
 
+import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -44,6 +46,8 @@ class CulpritRule internal constructor(
     private var hosted by mutableStateOf<Hosted?>(null)
     private var attached = false
     private var runs = 0
+    private var hostView: View? = null
+    private var timer: FrameTimer? = null
 
     override fun apply(base: Statement, description: Description): Statement =
         compose.apply(
@@ -54,6 +58,8 @@ class CulpritRule internal constructor(
                     } finally {
                         if (attached) compose.runOnUiThread { recorder.detach() }
                         attached = false
+                        timer?.let { compose.runOnUiThread { it.close() } }
+                        timer = null
                     }
                 }
             },
@@ -74,6 +80,7 @@ class CulpritRule internal constructor(
     internal fun record(name: String, repeats: Int, block: ScenarioScope.() -> Unit): ScenarioResult {
         require(NAME.matches(name)) { "Scenario name '$name' may only use letters, digits, '_', '-' and '.'" }
         require(repeats >= 1) { "A scenario needs at least one repeat" }
+        if (isTimingRun) return recordFrames(name, repeats, block)
         host()
         fun runOnce(): List<RecordedComposable> {
             val scope = Scope(name)
@@ -91,6 +98,29 @@ class CulpritRule internal constructor(
         )
     }
 
+    private fun recordFrames(name: String, repeats: Int, block: ScenarioScope.() -> Unit): ScenarioResult {
+        if (hostView == null) {
+            compose.setContent { hostView = LocalView.current }
+            compose.waitForIdle()
+        }
+        val frames = timer ?: compose.runOnUiThread { FrameTimer(checkNotNull(hostView)) }
+            .also { timer = it; compose.registerIdlingResource(it) }
+        fun runOnce(): List<Double> {
+            val scope = TimingScope(name, frames)
+            scope.block()
+            return checkNotNull(scope.recorded) { "Scenario '$name' never called measure { }" }
+                .ifEmpty { error("Scenario '$name' drew no frames, so there is nothing to time") }
+        }
+        runOnce()
+        return ScenarioResult(
+            scenario = name,
+            repeats = repeats,
+            composables = emptyList(),
+            framesMs = List(repeats) { runOnce() },
+            environment = currentEnvironment(),
+        )
+    }
+
     /** Starts Compose with empty content, so the recorder is attached before the real content appears. */
     private fun host() {
         if (attached) return
@@ -100,6 +130,28 @@ class CulpritRule internal constructor(
         compose.waitForIdle()
         compose.runOnUiThread { recorder.attach() }
         attached = true
+    }
+
+    private inner class TimingScope(private val name: String, private val frames: FrameTimer) : ScenarioScope {
+        var recorded: List<Double>? = null
+        private var contentSet = false
+
+        override fun setContent(content: @Composable () -> Unit) {
+            check(!contentSet) { "Scenario '$name' called setContent twice" }
+            contentSet = true
+            compose.runOnUiThread { frames.show(content) }
+            compose.waitForIdle()
+        }
+
+        override fun measure(actions: ComposeTestRule.() -> Unit) {
+            check(contentSet) { "Scenario '$name' must call setContent before measure" }
+            check(recorded == null) { "Scenario '$name' called measure twice" }
+            compose.waitForIdle()
+            compose.runOnUiThread { frames.start() }
+            compose.actions()
+            compose.waitForIdle()
+            recorded = frames.stop()
+        }
     }
 
     private inner class Scope(private val name: String) : ScenarioScope {
