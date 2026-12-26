@@ -11,7 +11,8 @@ import java.io.File
 class ScenarioFileTest {
     @get:Rule val folder = TemporaryFolder()
 
-    private val scenario = "package app.chat\n\nclass ChatScenarios {\n    @get:Rule val culprit = CulpritRule()\n}\n"
+    private val scenario = "package app.chat\n\nclass ChatScenarios {\n    @get:Rule val culprit = CulpritRule()\n" +
+        "    @Test fun send() = culprit.scenario(\"send\") { }\n}\n"
 
     private fun write(path: String, text: String) =
         File(folder.root, path).apply { parentFile.mkdirs() }.writeText(text)
@@ -19,7 +20,7 @@ class ScenarioFileTest {
     @Test
     fun findsOnlyTestsThatUseTheRule() {
         write("feature/chat/src/test/java/app/chat/ChatScenarios.kt", scenario)
-        write("feature/chat/src/test/java/app/chat/OtherTest.kt", "class OtherTest")
+        write("feature/chat/src/test/java/app/chat/OtherTest.kt", "class OtherTest { val text = \"val a = CulpritRule()\" }")
         write("feature/chat/src/androidTest/java/app/chat/DeviceScenarios.kt", scenario)
         write("feature/chat/build/src/test/java/Copy.kt", scenario)
         val found = ScenarioFile.find(folder.root, "test").single()

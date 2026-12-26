@@ -20,6 +20,7 @@ class ScenarioFile(
     companion object {
         private val PACKAGE = Regex("""^\s*package\s+([\w.]+)""", RegexOption.MULTILINE)
         private val CLASS = Regex("""^(?:public |open |internal )*class\s+(\w+)""", RegexOption.MULTILINE)
+        private val RULE = Regex("""^\s*(?:@get:Rule\s+)?va[lr]\s+\w+(?:\s*:\s*CulpritRule)?\s*=\s*CulpritRule\(""", RegexOption.MULTILINE)
         private val SKIPPED = setOf("build", ".git", ".gradle", ".idea", "node_modules", "main")
 
         fun find(project: File, sourceSet: String): List<ScenarioFile> =
@@ -29,7 +30,7 @@ class ScenarioFile(
                 .map { it to it.relativeTo(project).invariantSeparatorsPath }
                 .filter { (_, path) -> "src/$sourceSet/" in path }
                 .map { (file, path) -> ScenarioFile(path, file.readText()) }
-                .filter { "CulpritRule(" in it.text && it.classes.isNotEmpty() }
+                .filter { RULE.containsMatchIn(it.text) && ".scenario(" in it.text && it.classes.isNotEmpty() }
                 .sortedBy { it.path }
                 .toList()
 
