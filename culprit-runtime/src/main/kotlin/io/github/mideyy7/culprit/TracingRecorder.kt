@@ -59,7 +59,10 @@ internal class TracingRecorder : RecompositionRecorder {
             // A composable without its own scope (inline, or returning a value) shares its caller's fate.
             val existing = if (scope != null) !knownScopes.add(scope) else stack.lastOrNull()?.existing ?: false
             val invalidated = scope != null && invalidatedScopes.remove(scope)
-            if (counting && source.isApp) count(source, existing, invalidated)
+            if (source.isApp) {
+                val counter = counterFor(source)
+                if (counting) count(counter, existing, invalidated)
+            }
             stack.addLast(Frame(source.name.takeIf { source.isApp }, existing))
         }
 
@@ -68,10 +71,11 @@ internal class TracingRecorder : RecompositionRecorder {
         }
     }
 
-    private fun count(source: Source, existing: Boolean, invalidated: Boolean) {
-        val counter = counters.getOrPut("${source.file}|${source.name}") {
-            Counter(source.name, source.file, source.line)
-        }
+    private fun counterFor(source: Source) = counters.getOrPut("${source.file}|${source.name}") {
+        Counter(source.name, source.file, source.line)
+    }
+
+    private fun count(counter: Counter, existing: Boolean, invalidated: Boolean) {
         if (existing) {
             counter.recompositions++
             if (invalidated) counter.selfStarted++
@@ -130,8 +134,10 @@ internal class TracingRecorder : RecompositionRecorder {
         Composer.setTracer(tracer)
     }
 
+    override fun newContent() = counters.clear()
+
     override fun start() {
-        counters.clear()
+        counters.replaceAll { _, old -> Counter(old.name, old.file, old.line) }
         counting = true
     }
 

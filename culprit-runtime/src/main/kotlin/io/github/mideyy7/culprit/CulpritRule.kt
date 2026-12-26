@@ -105,7 +105,10 @@ class CulpritRule internal constructor(
         override fun setContent(content: @Composable () -> Unit) {
             check(!contentSet) { "Scenario '$name' called setContent twice" }
             contentSet = true
-            compose.runOnUiThread { hosted = Hosted(runs++, content) }
+            compose.runOnUiThread {
+                recorder.newContent()
+                hosted = Hosted(runs++, content)
+            }
             compose.waitForIdle()
         }
 

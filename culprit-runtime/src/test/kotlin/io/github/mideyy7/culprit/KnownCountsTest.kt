@@ -54,7 +54,7 @@ class KnownCountsTest {
             measure { repeat(2) { onNodeWithTag("add").performClick() } }
         }
         assertEquals(Counts(recompositions = 2, selfStarted = 2), counts["ParentReads"])
-        assertEquals(null, counts["FixedLabel"])
+        assertEquals(Counts(recompositions = 0), counts["FixedLabel"])
     }
 
     // A new object without equals() reaches three children on each of two clicks.
@@ -99,8 +99,10 @@ class KnownCountsTest {
     }
 
     @Test
-    fun doingNothingCountsNothing() {
-        assertTrue(counts { setContent { ParentReads() }; measure { } }.isEmpty())
+    fun quietComposablesAreListedWithZeroCounts() {
+        val counts = counts { setContent { ParentReads() }; measure { } }
+        assertTrue(counts.containsKey("ParentReads") && counts.containsKey("FixedLabel"))
+        assertEquals(setOf(Counts(recompositions = 0)), counts.values.toSet())
     }
 
     @Test

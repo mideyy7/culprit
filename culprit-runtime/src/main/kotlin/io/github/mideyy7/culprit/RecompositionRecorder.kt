@@ -5,10 +5,18 @@ internal interface RecompositionRecorder {
     /** Begin watching. Call on the main thread before the content being measured is composed. */
     fun attach()
 
+    /** Forget the previous screen. Call just before new content is shown. */
+    fun newContent()
+
     /** Begin counting, from zero. */
     fun start()
 
-    /** Stop counting and return what happened since [start]. */
+    /**
+     * Stop counting and return what happened since [start].
+     *
+     * Includes every app composable seen since [newContent], even with no activity. Otherwise one that
+     * was quiet in the base version and busy in the head version would look new instead of worse.
+     */
     fun stop(): List<RecordedComposable>
 
     fun detach()
