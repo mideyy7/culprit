@@ -146,10 +146,6 @@ Raw results: [evaluation/results](evaluation/results). The changes themselves: [
 - If repeats of a scenario disagree, Culprit says so and does not call it a regression unless the ranges are fully apart.
 - It hooks into Compose's own tracing, which Compose marks as internal. A future Compose release could break it. It was developed against Compose 1.12.
 
-## Related tools
-
-- [Dejavu](https://github.com/mttmcknn/dejavu) lets a test assert recomposition counts, and showed that `CompositionTracer` can identify composables without changing the app. Culprit's recorder starts from that idea. It also separates a new instance from a recomposition, and compares versions instead of asserting numbers.
-- [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) measures frame timing and startup of a whole app. Use it when you want absolute numbers.
 
 ## Working on Culprit
 
